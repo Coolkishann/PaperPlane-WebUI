@@ -14,11 +14,11 @@ export default function Home() {
     <>
       <Hero />
       <StackRow />
+      <AboutSection />
       <TrustStats />
       <HowItWorks />
       <FeatureGrid />
       <Security />
-      <AboutSection />
       <FounderNote />
       <FaqSection />
       <FinalCta />

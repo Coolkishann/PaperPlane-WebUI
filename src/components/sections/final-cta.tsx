@@ -27,7 +27,12 @@ export function FinalCta() {
             Paperplane handles the research, writing, and sending.
           </p>
           <div className="mt-9">
-            <VButton href="#how-it-works" variant="contrast" size="lg" arrow>
+            <VButton
+              href="mailto:kishanvishwakarma6414@gmail.com"
+              variant="contrast"
+              size="lg"
+              arrow
+            >
               Start sending
             </VButton>
           </div>

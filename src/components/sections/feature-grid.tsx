@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Check, ShieldCheck } from "lucide-react";
+import { Check, Send, ShieldCheck, Sparkles } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 
 function FadedScreenshot({
@@ -129,7 +129,7 @@ function IngestVisual() {
 }
 
 function BlacklistVisual() {
-  const blocked = ["shvx", "noreply@", "linkedin.com"];
+  const blocked = ["Lorem", "noreply@", "linkedin.com"];
 
   return (
     <div className="relative flex h-48 w-full items-center justify-center overflow-hidden px-5 pt-4 [mask-image:radial-gradient(ellipse_88%_84%_at_50%_45%,black_42%,transparent_96%)]">
@@ -177,20 +177,76 @@ function TemplateVisual() {
   );
 }
 
+function AutoSendQueueVisual() {
+  const rows = [
+    { name: "Spectrum Optiks", status: "Sent", tone: "bg-positive-soft text-positive" },
+    { name: "Kibo Solutions", status: "Sending", tone: "bg-accent-soft text-primary" },
+    { name: "Yatzon", status: "Pending", tone: "bg-surface-raised text-text-3" },
+  ];
+
+  return (
+    <div className="relative flex h-48 w-full items-center justify-center overflow-hidden px-5 pt-4 [mask-image:radial-gradient(ellipse_88%_84%_at_50%_45%,black_42%,transparent_96%)]">
+      <div className="w-full max-w-[260px] rounded-xl border border-border bg-surface-raised/35 p-3.5 backdrop-blur-xs">
+        <div className="flex items-center justify-between border-b border-border/70 pb-2">
+          <span className="flex items-center gap-1.5 text-xs font-medium text-text-1">
+            <Send className="size-3 text-primary" />
+            Auto-send
+          </span>
+          <span className="rounded-md bg-primary px-2 py-0.5 font-mono text-[10px] font-medium text-primary-foreground">
+            00:24
+          </span>
+        </div>
+        <div className="mt-2.5 space-y-1.5">
+          {rows.map((row) => (
+            <div
+              key={row.name}
+              className="flex items-center justify-between rounded-md border border-border/60 px-2.5 py-1 text-[11px]"
+            >
+              <span className="truncate font-medium text-text-2">{row.name}</span>
+              <span className={`rounded-full px-2 py-0.5 font-mono text-[9px] ${row.tone}`}>
+                {row.status}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function AiWriterVisual() {
+  return (
+    <div className="relative flex h-48 w-full items-center justify-center overflow-hidden px-5 pt-4 [mask-image:radial-gradient(ellipse_88%_84%_at_50%_45%,black_42%,transparent_96%)]">
+      <div className="w-full max-w-[260px] rounded-xl border border-border bg-surface-raised/35 p-3.5 backdrop-blur-xs">
+        <div className="flex items-center justify-between border-b border-border/70 pb-2">
+          <span className="flex items-center gap-1.5 text-xs font-medium text-text-1">
+            <Sparkles className="size-3.5 text-primary" />
+            Gemini Writer
+          </span>
+          <span className="font-mono text-[10px] text-primary">118w</span>
+        </div>
+        <div className="mt-2 flex gap-1.5 font-mono text-[9px] text-text-3">
+          <span className="rounded border border-border/70 px-1.5 py-0.5">site context</span>
+          <span className="rounded border border-border/70 px-1.5 py-0.5">job posting</span>
+        </div>
+        <div className="mt-2.5 space-y-1 font-mono text-[10.5px] leading-relaxed text-text-2">
+          <p className="text-text-1">Hi,</p>
+          <p className="text-text-3">
+            Your posting asks for React &amp; Node work — attached my resume for
+            consideration.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const FEATURES = [
   {
     title: "Auto-send queue",
     description:
       "Queues every ready company, verifies MX records, and drip-sends one every 30 seconds.",
-    visual: (
-      <FadedScreenshot
-        src="/assets/queue.png"
-        alt="Paperplane auto-send email queue"
-        width={1024}
-        height={516}
-        cropClass="w-[140%] -translate-x-[5%] -translate-y-[25%]"
-      />
-    ),
+    visual: <AutoSendQueueVisual />,
   },
   {
     title: "One dashboard for the hunt",
@@ -200,8 +256,8 @@ const FEATURES = [
       <FadedScreenshot
         src="/assets/image.png"
         alt="Paperplane companies dashboard"
-        width={1905}
-        height={1078}
+        width={1918}
+        height={958}
         cropClass="w-[155%] -translate-x-[3%] -translate-y-[22%]"
       />
     ),
@@ -210,15 +266,7 @@ const FEATURES = [
     title: "Context-aware AI writer",
     description:
       "Reads the company's site and actual job posting before drafting — under 130 words, zero fluff.",
-    visual: (
-      <FadedScreenshot
-        src="/assets/history-email.png"
-        alt="Paperplane generated plain-text outreach email"
-        width={1024}
-        height={521}
-        cropClass="w-[180%] -translate-x-[5%] -translate-y-[44%]"
-      />
-    ),
+    visual: <AiWriterVisual />,
   },
   {
     title: "Full sent history",

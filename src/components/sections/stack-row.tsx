@@ -1,24 +1,26 @@
 import {
-  Braces,
-  Cloud,
-  Database,
-  Mail,
-  Palette,
-  Sparkles,
-  SquareCode,
-  Triangle,
-} from "lucide-react";
+  SiGooglegemini,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiPostgresql,
+  SiPrisma,
+  SiReact,
+  SiTailwindcss,
+  SiTypescript,
+  SiVercel,
+} from "react-icons/si";
 import { Reveal } from "@/components/reveal";
 
 const STACK = [
-  { label: "Next.js 14", icon: Triangle },
-  { label: "React 18", icon: Braces },
-  { label: "TypeScript", icon: SquareCode },
-  { label: "PostgreSQL + Prisma", icon: Database },
-  { label: "Google Gemini", icon: Sparkles },
-  { label: "Nodemailer", icon: Mail },
-  { label: "Tailwind CSS", icon: Palette },
-  { label: "Vercel", icon: Cloud },
+  { label: "Next.js", icon: SiNextdotjs },
+  { label: "React", icon: SiReact },
+  { label: "TypeScript", icon: SiTypescript },
+  { label: "PostgreSQL", icon: SiPostgresql },
+  { label: "Prisma", icon: SiPrisma },
+  { label: "Google Gemini", icon: SiGooglegemini },
+  { label: "Nodemailer", icon: SiNodedotjs },
+  { label: "Tailwind CSS", icon: SiTailwindcss },
+  { label: "Vercel", icon: SiVercel },
 ];
 
 const ROW = [...STACK, ...STACK];
@@ -36,9 +38,9 @@ export function StackRow() {
             {ROW.map((item, i) => (
               <div
                 key={`${item.label}-${i}`}
-                className="flex shrink-0 items-center gap-2 text-text-2"
+                className="flex shrink-0 items-center gap-2.5 text-text-2"
               >
-                <item.icon className="size-4 text-text-3" />
+                <item.icon className="size-4 text-text-2" />
                 <span className="text-sm whitespace-nowrap">{item.label}</span>
               </div>
             ))}

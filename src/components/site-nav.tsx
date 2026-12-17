@@ -19,7 +19,7 @@ const NAV_LINKS = [
   { href: "#how-it-works", label: "How it works" },
   { href: "#features", label: "Features" },
   { href: "#security", label: "Security" },
-  { href: "#stack", label: "Stack" },
+  // { href: "#stack", label: "Stack" },
 ];
 
 export function SiteNav() {
@@ -62,10 +62,10 @@ export function SiteNav() {
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
-          <VButton href="https://github.com" external variant="ghost" size="sm">
+          {/* <VButton href="https://github.com" external variant="ghost" size="sm">
             Source
-          </VButton>
-          <VButton href="#final-cta" size="sm">
+          </VButton> */}
+          <VButton href="mailto:kishanvishwakarma6414@gmail.com" size="sm" arrow>
             Start sending
           </VButton>
         </div>
@@ -126,7 +126,12 @@ export function SiteNav() {
               <SheetClose
                 nativeButton={false}
                 render={
-                  <VButton href="#final-cta" size="md" className="w-full" arrow>
+                  <VButton
+                    href="mailto:kishanvishwakarma6414@gmail.com"
+                    size="md"
+                    className="w-full"
+                    arrow
+                  >
                     Start sending
                   </VButton>
                 }

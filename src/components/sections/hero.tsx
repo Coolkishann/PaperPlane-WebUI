@@ -19,10 +19,10 @@ export function Hero() {
           transition={{ duration: 0.7, ease: [0.25, 1, 0.5, 1] }}
           className="flex max-w-3xl flex-col items-center gap-6"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-text-2 shadow-brand">
+          {/* <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-text-2 shadow-brand">
             <span className="size-1.5 rounded-full bg-positive" />
             Built for one job hunt — yours
-          </span>
+          </span> */}
 
           <h1 className="text-balance text-4xl font-semibold tracking-tight text-text-1 sm:text-5xl md:text-6xl">
             Your fastest path to{" "}
@@ -36,7 +36,7 @@ export function Hero() {
           </p> */}
 
           <div className="flex flex-col gap-3 sm:flex-row">
-            <VButton href="#final-cta" size="lg" arrow>
+            <VButton href="mailto:kishanvishwakarma6414@gmail.com" size="lg" arrow>
               Start sending
             </VButton>
           </div>
@@ -59,10 +59,10 @@ export function Hero() {
             <Image
               src="/assets/image.png"
               alt="Paperplane dashboard showing companies, queue stats, and outreach statuses"
-              width={1905}
-              height={1078}
+              width={1918}
+              height={958}
               preload
-              className="block h-auto w-full rounded-t-2xl [mask-image:linear-gradient(to_bottom,black_62%,transparent_100%)]"
+              className="block h-auto w-full -translate-y-1 scale-[1.02] [mask-image:linear-gradient(to_bottom,black_62%,transparent_100%)]"
             />
             <div
               aria-hidden
@@ -72,7 +72,7 @@ export function Hero() {
           {/* Covers left/right borders near the bottom so zero border is visible at the bottom */}
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-2/5 bg-gradient-to-t from-background via-background/85 to-transparent"
+            className="pointer-events-none absolute -inset-x-1 -bottom-px z-10 h-2/5 bg-gradient-to-t from-background from-20% via-background/90 to-transparent"
           />
 
        
