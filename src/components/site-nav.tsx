@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion, useMotionValueEvent, useScroll } from "framer-motion";
-import { Menu, Send } from "lucide-react";
+import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { VButton } from "@/components/ui/v-button";
 import {
@@ -42,11 +43,23 @@ export function SiteNav() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-        <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Send className="size-4" strokeWidth={2.5} />
-          </span>
-          <span className="text-base">Paperplane</span>
+        <Link href="/" className="flex items-center">
+          <Image
+            src="/assets/paperplane-logo-light.png"
+            alt="Paperplane"
+            width={132}
+            height={32}
+            preload
+            className="h-8 w-auto dark:hidden"
+          />
+          <Image
+            src="/assets/paperplane-logo.png"
+            alt="Paperplane"
+            width={132}
+            height={32}
+            preload
+            className="hidden h-8 w-auto dark:block"
+          />
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
@@ -86,9 +99,13 @@ export function SiteNav() {
           <SheetContent side="right" className="w-[280px]">
             <SheetHeader>
               <SheetTitle className="flex items-center gap-2 text-left">
-                <span className="flex size-7 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                  <Send className="size-3.5" strokeWidth={2.5} />
-                </span>
+                <Image
+                  src="/assets/paperplane-icon.png"
+                  alt="Paperplane"
+                  width={28}
+                  height={28}
+                  className="size-7 rounded-lg"
+                />
                 Paperplane
               </SheetTitle>
             </SheetHeader>
